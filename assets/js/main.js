@@ -38,13 +38,13 @@
   /* copy email */
   document.querySelectorAll("[data-copy-email]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      var email=(window.BEN&&window.BEN.email)||"your-email@example.com";
+      var email=(window.BEN&&window.BEN.email)||"benjiralahi.dev@gmail.com";
       var done=function(msg){var el=document.querySelector("[data-copy-status]");if(el){el.textContent=msg;}};
       if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(email).then(function(){done("Email copied: "+email+" (placeholder — replace with your real email)");},function(){done("Copy failed — email is: "+email);});
+        navigator.clipboard.writeText(email).then(function(){done("Email copied: "+email);},function(){done("Copy failed — email is: "+email);});
       }else{
         var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);ta.select();
-        try{document.execCommand("copy");done("Email copied: "+email+" (placeholder)");}catch(e){done("Copy failed — email is: "+email);}
+        try{document.execCommand("copy");done("Email copied: "+email);}catch(e){done("Copy failed — email is: "+email);}
         document.body.removeChild(ta);
       }
     });
@@ -61,7 +61,7 @@
       function fail(t){if(out){out.textContent=t;out.className="form-msg error";}}
       if(!name||!email||!msg){fail("Please fill in your name, email and message.");return;}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail("Please enter a valid email address.");return;}
-      var to=(window.BEN&&window.BEN.email)||"your-email@example.com";
+      var to=(window.BEN&&window.BEN.email)||"benjiralahi.dev@gmail.com";
       var subject="Portfolio contact from "+name;
       var body="Name: "+name+"\nEmail: "+email+"\n\n"+msg;
       window.location.href="mailto:"+to+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);

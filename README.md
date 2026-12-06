@@ -18,7 +18,7 @@ A complete static website — vanilla HTML, CSS and JavaScript only. No build st
 - `assets/js/main.js` — theme, INFO toggle, nav, copy-email, contact form, share, lightbox
 - `assets/img/` — profile photograph (`avatar.jpg`, round with a soft glowing ring), placeholder gallery images, real QR code (`qr.png`)
 - `documents/` — generated PDFs: `ben-portfolio.pdf`, `ben-cv.pdf`
-- `ben.vcf` — downloadable contact card (name, GitHub, website only)
+- `ben.vcf` — downloadable contact card (name, email, GitHub, website)
 - `favicon.svg`, `favicon.ico` — monogram B
 
 ## Run it locally
@@ -37,9 +37,8 @@ python3 -m http.server 8000
 
 ## Placeholders still to fill in
 
-- Email address (currently `your-email@example.com`)
-- Social profile links other than GitHub (Instagram, Facebook, X, Pinterest, LinkedIn, TikTok, WhatsApp, Telegram — shown as "Coming soon" on the site)
-- Photography gallery images (profile photograph is now set)
+ - Photography gallery images (profile photograph is now set)
+- WhatsApp public link (no phone number provided yet — the handle @An0n9im0us is shown unlinked)
 - Real articles (two sample entries are marked as samples)
 - NanoGain one-sentence definition
 
