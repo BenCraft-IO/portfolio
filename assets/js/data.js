@@ -18,7 +18,7 @@ window.BEN = {
     {name:"Facebook", handle:"programmerben", url:"https://www.facebook.com/programmerben", desc:"Updates and community.", icon:"facebook"},
     {name:"X (Twitter)", handle:"benjiralahi", url:"https://x.com/benjiralahi", desc:"Short notes and links.", icon:"x"},
     {name:"Pinterest", handle:"kacershohor", url:"https://www.pinterest.com/kacershohor", desc:"Saved ideas and inspiration.", icon:"pinterest"},
-    {name:"LinkedIn", handle:"benjiramahin", url:"https://www.linkedin.com/in/benjiramahin", desc:"Professional profile.", icon:"linkedin"},
+    {name:"LinkedIn", handle:"benjirmahin", url:"https://www.linkedin.com/in/benjirmahin", desc:"Professional profile.", icon:"linkedin"},
     {name:"TikTok", handle:"benjir_alahi", url:"https://www.tiktok.com/@benjir_alahi", desc:"Short videos.", icon:"tiktok"},
     {name:"WhatsApp", handle:"An0n9im0us", url:null, desc:"Direct chat.", icon:"whatsapp"},
     {name:"Telegram", handle:"benjiralahi", url:"https://t.me/benjiralahi", desc:"Messages and channels.", icon:"telegram"},
