@@ -264,6 +264,9 @@
     if(iconOn)iconOn.style.display=playing?"":"none";
     if(iconOff)iconOff.style.display=playing?"none":"";
     if(menu){menu.querySelectorAll("[data-music-action]").forEach(function(b){if(b.getAttribute("data-music-action")===musicState){b.setAttribute("aria-current","true");}else{b.removeAttribute("aria-current");}});}
+    /* circling animation: the spectrum ring spins only while music plays */
+    var wrap=document.querySelector(".avatar-wrap");
+    if(wrap){wrap.classList.toggle("playing",playing);}
     showSpectrum(playing);
   }
   function showHint(){
