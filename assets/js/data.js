@@ -36,5 +36,19 @@ window.BEN = {
     {name:"ai-automation", url:"https://github.com/Prog-Ben/ai-automation", desc:"AI agents, automation, API integrations and experiments (sanitized examples only).", status:"Foundation"},
     {name:"bangladesh-ecosystem", url:"https://github.com/Prog-Ben/bangladesh-ecosystem", desc:"Structured archive of Bangladesh biodiversity — birds, snakes, frogs, insects, trees.", status:"Foundation"},
     {name:"nanogain", url:null, desc:"The NanoGain digital ecosystem — private, internal development.", status:"Private / in progress"}
+  ],
+  /* Photos for the photography gallery. One line per photo — no other code
+     change is needed to add one. file: path from the photography page.
+     category: moonlight | river | bird-in-flight | tree-symmetry |
+     streets-of-geometry | leaf-study. Real photos go in
+     assets/img/gallery/<category>/ ; the six entries below are the
+     placeholder images and are marked as placeholders. */
+  photos: [
+    {file:"../assets/img/gallery-mountain.svg", category:"moonlight", caption:"Moonlight over the hills", tag:"Moonlight · placeholder", alt:"Placeholder photograph: moonlight over the hills"},
+    {file:"../assets/img/gallery-river.svg", category:"river", caption:"River bend", tag:"River · placeholder", alt:"Placeholder photograph: river bend"},
+    {file:"../assets/img/gallery-bird.svg", category:"bird-in-flight", caption:"Bird in flight", tag:"Bird in Flight · placeholder", alt:"Placeholder photograph: bird in flight"},
+    {file:"../assets/img/gallery-tree.svg", category:"tree-symmetry", caption:"Old tree", tag:"Tree Symmetry · placeholder", alt:"Placeholder photograph: old tree"},
+    {file:"../assets/img/gallery-street.svg", category:"streets-of-geometry", caption:"Street geometry", tag:"Streets of Geometry · placeholder", alt:"Placeholder photograph: street geometry"},
+    {file:"../assets/img/gallery-leaf.svg", category:"leaf-study", caption:"Leaf study", tag:"Leaf Study · placeholder", alt:"Placeholder photograph: leaf study"}
   ]
 };

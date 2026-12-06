@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,12 +32,15 @@
 <li><a href="education/index.html">Education</a></li>
 <li><a href="it-support/index.html">IT Support</a></li>
 </ul>
-<div class="nav-tools"><button class="icon-btn" data-theme-toggle type="button">Dark mode</button></div>
+<div class="nav-tools"><button class="icon-btn" data-theme-toggle type="button">Light mode</button></div>
 </nav></header>
 <main id="main">
 <section class="hero" aria-labelledby="profile-h">
 <div class="wrap">
+<div class="profile-row">
 <img class="avatar" src="assets/img/avatar.jpg" alt="Profile photograph of Ben">
+<canvas id="spectrum" class="spectrum" width="180" height="140" aria-hidden="true" hidden></canvas>
+</div>
 <h1 id="profile-h">Ben</h1>
 <p class="tagline">BSc Botany student · Programmer · Learner</p>
 <p class="lede">I am Ben, a BSc Botany student in Bangladesh who is learning to build things with code — Python, the web, AI and automation — while documenting the natural world around me.</p>
@@ -143,16 +146,21 @@
 <button class="btn ghost" type="button" data-copy-email>Copy email</button>
 </div>
 <p class="small" data-copy-status role="status"></p>
-<form class="form" data-contact-form novalidate>
+<form class="form" data-contact-form action="https://formsubmit.co/benjiralahi.dev@gmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="New message (From Your Portfolio)">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://prog-ben.github.io/portfolio/index.html?sent=1">
+<input type="hidden" name="_captcha" value="true">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="cf-name">Your name</label>
 <input id="cf-name" name="name" type="text" autocomplete="name" required>
 <label for="cf-email">Your email</label>
 <input id="cf-email" name="email" type="email" autocomplete="email" required>
 <label for="cf-message">Message</label>
 <textarea id="cf-message" name="message" required></textarea>
-<button class="btn" type="submit">Send via email app</button>
+<button class="btn" type="submit">Send message</button>
 <p class="form-msg" data-form-msg role="status"></p>
-<p class="small muted">No backend is used. Sending opens your email app with the message ready to send.</p>
+<p class="small muted">Messages are sent to my inbox via a form service, with the subject “New message (From Your Portfolio)”. You can also email me directly with the buttons above.</p>
 </form>
 </div></div>
 </section>
@@ -161,6 +169,16 @@
 <a href="index.html">Home</a><a href="photography/index.html">Photography</a><a href="coding/index.html">Coding</a><a href="writing/index.html">Writing</a><a href="education/index.html">Education</a><a href="it-support/index.html">IT Support</a>
 </nav><p>© <span data-year>2026</span> Ben (Prog-Ben) · <a href="https://github.com/Prog-Ben">github.com/Prog-Ben</a></p>
 <p class="small">Minimal. Monochrome. Personal.</p></footer>
+<div class="music-prompt" data-music-prompt role="dialog" aria-label="Background music">
+<p>Background music? A gentle theme plays while you explore.</p>
+<div class="btn-row">
+<button class="btn" type="button" data-music-play>Play music</button>
+<button class="btn ghost" type="button" data-music-dismiss>No thanks</button>
+</div>
+</div>
+<audio id="bg-music" src="assets/audio/theme.mp3" loop preload="none"></audio>
+<button class="music-fab" type="button" data-music-toggle aria-label="Play background music" aria-pressed="false"><svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button>
+<p class="music-hint" data-music-hint role="status">Music is on &mdash; tap the speaker to mute.</p>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
 </body>

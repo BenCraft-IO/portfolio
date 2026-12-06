@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +32,7 @@
 <li><a href="../education/index.html">Education</a></li>
 <li><a href="../it-support/index.html">IT Support</a></li>
 </ul>
-<div class="nav-tools"><button class="icon-btn" data-theme-toggle type="button">Dark mode</button></div>
+<div class="nav-tools"><button class="icon-btn" data-theme-toggle type="button">Light mode</button></div>
 </nav></header>
 <main id="main">
 <section aria-labelledby="p-h"><div class="wrap">
@@ -40,19 +40,30 @@
 <h2 id="p-h">Photography</h2>
 <p class="section-intro">Photography is how I pay attention — to light, to nature, and to everyday life in Bangladesh. This gallery is a foundation: the images below are placeholders until I publish my own photographs.</p>
 <div class="info-extra">
-<h3>Styles I want to explore</h3>
-<ul class="pill-list"><li>Nature &amp; wildlife</li><li>Landscapes</li><li>Street</li><li>Plants &amp; botany</li><li>Everyday life</li></ul>
+<h3>Photo categories</h3>
+<ul class="pill-list"><li>Moonlight</li><li>River</li><li>Bird in Flight</li><li>Tree Symmetry</li><li>Streets of Geometry</li><li>Leaf Study</li></ul>
 </div>
 <h3>Gallery</h3>
-<p class="muted">Tap an image to view it larger. All images are placeholders.</p>
-<div class="gallery">
-<figure><button type="button" data-lightbox-open><img src="../assets/img/gallery-mountain.svg" alt="Placeholder photograph: mountain landscape"></button><figcaption>Mountain light <small>Landscape · placeholder</small></figcaption></figure>
-<figure><button type="button" data-lightbox-open><img src="../assets/img/gallery-river.svg" alt="Placeholder photograph: river"></button><figcaption>River bend <small>Nature · placeholder</small></figcaption></figure>
-<figure><button type="button" data-lightbox-open><img src="../assets/img/gallery-bird.svg" alt="Placeholder photograph: bird"></button><figcaption>Bird in flight <small>Wildlife · placeholder</small></figcaption></figure>
-<figure><button type="button" data-lightbox-open><img src="../assets/img/gallery-tree.svg" alt="Placeholder photograph: tree"></button><figcaption>Old tree <small>Botany · placeholder</small></figcaption></figure>
-<figure><button type="button" data-lightbox-open><img src="../assets/img/gallery-street.svg" alt="Placeholder photograph: street"></button><figcaption>Street geometry <small>Street · placeholder</small></figcaption></figure>
-<figure><button type="button" data-lightbox-open><img src="../assets/img/gallery-leaf.svg" alt="Placeholder photograph: leaf"></button><figcaption>Leaf study <small>Botany · placeholder</small></figcaption></figure>
+<p class="muted">Tap an image to view it larger. All images are placeholders until my own photographs are published.</p>
+<div class="gallery-filters" role="group" aria-label="Filter photos by category">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="moonlight" aria-pressed="false">Moonlight</button>
+<button type="button" data-filter="river" aria-pressed="false">River</button>
+<button type="button" data-filter="bird-in-flight" aria-pressed="false">Bird in Flight</button>
+<button type="button" data-filter="tree-symmetry" aria-pressed="false">Tree Symmetry</button>
+<button type="button" data-filter="streets-of-geometry" aria-pressed="false">Streets of Geometry</button>
+<button type="button" data-filter="leaf-study" aria-pressed="false">Leaf Study</button>
 </div>
+<p class="muted" data-gallery-count aria-live="polite"></p>
+<div class="gallery" data-gallery></div>
+<noscript><div class="gallery">
+<figure><img src="../assets/img/gallery-mountain.svg" alt="Placeholder photograph: moonlight"><figcaption>Moonlight over the hills <small>Moonlight · placeholder</small></figcaption></figure>
+<figure><img src="../assets/img/gallery-river.svg" alt="Placeholder photograph: river"><figcaption>River bend <small>River · placeholder</small></figcaption></figure>
+<figure><img src="../assets/img/gallery-bird.svg" alt="Placeholder photograph: bird"><figcaption>Bird in flight <small>Bird in Flight · placeholder</small></figcaption></figure>
+<figure><img src="../assets/img/gallery-tree.svg" alt="Placeholder photograph: tree"><figcaption>Old tree <small>Tree Symmetry · placeholder</small></figcaption></figure>
+<figure><img src="../assets/img/gallery-street.svg" alt="Placeholder photograph: street"><figcaption>Street geometry <small>Streets of Geometry · placeholder</small></figcaption></figure>
+<figure><img src="../assets/img/gallery-leaf.svg" alt="Placeholder photograph: leaf"><figcaption>Leaf study <small>Leaf Study · placeholder</small></figcaption></figure>
+</div></noscript>
 <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-label="Image viewer"><figure><img src="" alt=""><figcaption></figcaption></figure></div>
 <div class="info-extra"><h3>Future projects</h3><p>Space is reserved here for photography projects — for example a Bangladesh nature series and a botany photo study. Nothing is published yet.</p></div>
 </div></section>
@@ -61,6 +72,9 @@
 <a href="../index.html">Home</a><a href="../photography/index.html">Photography</a><a href="../coding/index.html">Coding</a><a href="../writing/index.html">Writing</a><a href="../education/index.html">Education</a><a href="../it-support/index.html">IT Support</a>
 </nav><p>© <span data-year>2026</span> Ben (Prog-Ben) · <a href="https://github.com/Prog-Ben">github.com/Prog-Ben</a></p>
 <p class="small">Minimal. Monochrome. Personal.</p></footer>
+<audio id="bg-music" src="../assets/audio/theme.mp3" loop preload="none"></audio>
+<button class="music-fab" type="button" data-music-toggle aria-label="Play background music" aria-pressed="false"><svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button>
+<p class="music-hint" data-music-hint role="status">Music is on &mdash; tap the speaker to mute.</p>
 <script src="../assets/js/data.js"></script>
 <script src="../assets/js/main.js"></script>
 </body>

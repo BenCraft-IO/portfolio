@@ -1,9 +1,10 @@
 /* BEN — theme, info toggle, nav, copy email, form, share, lightbox. No libraries. */
 (function(){
   var root=document.documentElement;
-  /* theme */
+  /* theme — black theme is the default; a saved choice wins */
   var savedTheme=null; try{savedTheme=localStorage.getItem("ben-theme");}catch(e){}
   if(savedTheme==="dark"||savedTheme==="light"){root.setAttribute("data-theme",savedTheme);}
+  else{root.setAttribute("data-theme","dark");}
   function themeLabel(){return root.getAttribute("data-theme")==="dark"?"Light mode":"Dark mode";}
   function applyThemeBtn(btn){if(btn){btn.textContent=themeLabel();btn.setAttribute("aria-label",themeLabel());}}
   document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
@@ -49,25 +50,28 @@
       }
     });
   });
-  /* contact form -> mailto (no backend) */
+  /* contact form -> FormSubmit (delivers to Ben's inbox). Validation only:
+     a valid form is left to POST natively to FormSubmit, which emails Ben,
+     shows its captcha if needed, then returns here with ?sent=1. */
   var form=document.querySelector("[data-contact-form]");
   if(form){
     form.addEventListener("submit",function(ev){
-      ev.preventDefault();
       var name=form.querySelector("[name=name]").value.trim();
       var email=form.querySelector("[name=email]").value.trim();
       var msg=form.querySelector("[name=message]").value.trim();
       var out=document.querySelector("[data-form-msg]");
       function fail(t){if(out){out.textContent=t;out.className="form-msg error";}}
-      if(!name||!email||!msg){fail("Please fill in your name, email and message.");return;}
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail("Please enter a valid email address.");return;}
-      var to=(window.BEN&&window.BEN.email)||"benjiralahi.dev@gmail.com";
-      var subject="Portfolio contact from "+name;
-      var body="Name: "+name+"\nEmail: "+email+"\n\n"+msg;
-      window.location.href="mailto:"+to+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-      if(out){out.textContent="Thanks — your email app should open with this message ready to send. This site has no backend, so nothing was stored here.";out.className="form-msg";}
-      form.reset();
+      if(!name||!email||!msg){ev.preventDefault();fail("Please fill in your name, email and message.");return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ev.preventDefault();fail("Please enter a valid email address.");return;}
     });
+    /* success message after FormSubmit redirects back with ?sent=1 */
+    try{
+      var qs=new URLSearchParams(location.search);
+      if(qs.get("sent")==="1"){
+        var out2=document.querySelector("[data-form-msg]");
+        if(out2){out2.textContent="Thank you — your message was sent.";out2.className="form-msg";}
+      }
+    }catch(e){}
   }
   /* share */
   document.querySelectorAll("[data-share]").forEach(function(btn){
@@ -89,6 +93,43 @@
       else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){qrShare.textContent="Link copied";},function(){});}
     });
   }
+  /* photography gallery — rendered from window.BEN.photos (data.js).
+     To add a photo: one line in the photos array. Filters show one
+     category at a time; the lightbox binding below runs after this render. */
+  var gallery=document.querySelector("[data-gallery]");
+  if(gallery&&window.BEN&&Array.isArray(window.BEN.photos)){
+    var countEl=document.querySelector("[data-gallery-count]");
+    window.BEN.photos.forEach(function(p){
+      var fig=document.createElement("figure");
+      fig.setAttribute("data-category",p.category);
+      var btn=document.createElement("button");
+      btn.type="button"; btn.setAttribute("data-lightbox-open","");
+      var img=document.createElement("img");
+      img.src=p.file; img.alt=p.alt||p.caption||"";
+      btn.appendChild(img);
+      var cap=document.createElement("figcaption");
+      cap.appendChild(document.createTextNode(p.caption+" "));
+      var small=document.createElement("small");
+      small.textContent=p.tag||p.category;
+      cap.appendChild(small);
+      fig.appendChild(btn); fig.appendChild(cap);
+      gallery.appendChild(fig);
+    });
+    var filterBtns=document.querySelectorAll("[data-filter]");
+    function applyFilter(cat){
+      var shown=0;
+      gallery.querySelectorAll("figure").forEach(function(fig){
+        var match=(cat==="all"||fig.getAttribute("data-category")===cat);
+        fig.hidden=!match; if(match)shown++;
+      });
+      filterBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-filter")===cat?"true":"false");});
+      if(countEl){countEl.textContent=shown+(shown===1?" photo":" photos")+(cat==="all"?"":" in this category");}
+    }
+    filterBtns.forEach(function(b){
+      b.addEventListener("click",function(){applyFilter(b.getAttribute("data-filter"));});
+    });
+    applyFilter("all");
+  }
   /* lightbox (photography) */
   var lb=document.querySelector("[data-lightbox]");
   if(lb){
@@ -104,6 +145,111 @@
     });
     lb.addEventListener("click",function(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");}});
+  }
+  /* background music + spectrum. Music NEVER autoplays with sound on first
+     visit — browsers block it. It starts only after the visitor taps Play
+     (prompt) or the speaker button. Choice persists in localStorage. */
+  var audio=document.getElementById("bg-music");
+  var fab=document.querySelector("[data-music-toggle]");
+  var prompt=document.querySelector("[data-music-prompt]");
+  var hint=document.querySelector("[data-music-hint]");
+  var canvas=document.getElementById("spectrum");
+  var reducedMotion=false; try{reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+  var musicState="off"; /* off | on | muted */
+  try{var ms=localStorage.getItem("ben-music"); if(ms==="on"||ms==="muted"||ms==="off")musicState=ms;}catch(e){}
+  var actx=null, analyser=null, freqData=null, rafId=null, hintTimer=null;
+  function saveMusic(){try{localStorage.setItem("ben-music",musicState);}catch(e){}}
+  function ensureAudioGraph(){
+    if(actx||!audio)return;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      actx=new AC();
+      var src=actx.createMediaElementSource(audio);
+      analyser=actx.createAnalyser();
+      analyser.fftSize=64;
+      analyser.smoothingTimeConstant=0.8;
+      freqData=new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser);
+      analyser.connect(actx.destination);
+    }catch(e){actx=null;}
+  }
+  function drawSpectrum(){
+    if(!canvas||!analyser||!freqData)return;
+    var ctx=canvas.getContext("2d");
+    var W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    var bars=24, bw=W/bars;
+    for(var i=0;i<bars;i++){
+      var v=freqData[Math.floor(i*freqData.length/bars)]/255;
+      var h=Math.max(3,v*H);
+      ctx.fillStyle="rgba(0,200,255,"+(0.35+0.65*v)+")";
+      ctx.fillRect(i*bw+2,H-h,bw-4,h);
+    }
+  }
+  function spectrumLoop(){
+    if(!analyser||!audio||audio.paused||audio.muted||reducedMotion)return;
+    drawSpectrum();
+    rafId=requestAnimationFrame(spectrumLoop);
+  }
+  function showSpectrum(show){
+    if(!canvas)return;
+    if(show&&!reducedMotion){canvas.hidden=false; if(rafId)cancelAnimationFrame(rafId); spectrumLoop();}
+    else{canvas.hidden=true; if(rafId){cancelAnimationFrame(rafId);rafId=null;}}
+  }
+  function syncMusicUI(){
+    if(!fab||!audio)return;
+    var playing=!audio.paused&&!audio.muted;
+    fab.setAttribute("aria-pressed",playing?"true":"false");
+    fab.setAttribute("aria-label",playing?"Mute background music":(audio.paused?"Play background music":"Unmute background music"));
+    var iconOn=fab.querySelector(".icon-on"), iconOff=fab.querySelector(".icon-off");
+    if(iconOn)iconOn.style.display=playing?"":"none";
+    if(iconOff)iconOff.style.display=playing?"none":"";
+    showSpectrum(playing);
+  }
+  function showHint(){
+    if(!hint)return;
+    hint.classList.add("show");
+    if(hintTimer)clearTimeout(hintTimer);
+    hintTimer=setTimeout(function(){hint.classList.remove("show");},6000);
+  }
+  function startMusic(){
+    if(!audio)return;
+    ensureAudioGraph();
+    if(actx&&actx.state==="suspended"){actx.resume();}
+    audio.muted=false;
+    var p=audio.play();
+    if(p&&p.catch){p.catch(function(){ /* autoplay blocked: visitor can tap the speaker button */ });}
+    musicState="on"; saveMusic();
+    syncMusicUI();
+  }
+  if(fab&&audio){
+    fab.addEventListener("click",function(){
+      if(audio.paused){startMusic(); showHint();}
+      else if(audio.muted){audio.muted=false; musicState="on"; saveMusic(); syncMusicUI(); showHint();}
+      else{audio.muted=true; musicState="muted"; saveMusic(); syncMusicUI(); if(hint)hint.classList.remove("show");}
+    });
+    audio.addEventListener("play",function(){ensureAudioGraph(); if(actx&&actx.state==="suspended"){actx.resume();} syncMusicUI();});
+    audio.addEventListener("pause",syncMusicUI);
+    audio.addEventListener("volumechange",syncMusicUI);
+    /* restore the visitor's previous choice */
+    if(musicState==="on"){
+      audio.muted=false;
+      var pr=audio.play();
+      if(pr&&pr.catch){pr.catch(function(){ /* autoplay blocked on load; tap the speaker button */ });}
+    }else if(musicState==="muted"){
+      audio.muted=true;
+    }
+    syncMusicUI();
+  }
+  /* first-visit prompt (homepage only — the element exists only there) */
+  if(prompt){
+    var asked=false; try{asked=localStorage.getItem("ben-music")!==null;}catch(e){}
+    if(!asked){prompt.classList.add("show");}
+    var playBtn=prompt.querySelector("[data-music-play]");
+    var noBtn=prompt.querySelector("[data-music-dismiss]");
+    if(playBtn)playBtn.addEventListener("click",function(){prompt.classList.remove("show"); startMusic(); showHint();});
+    if(noBtn)noBtn.addEventListener("click",function(){prompt.classList.remove("show"); musicState="off"; saveMusic();});
   }
   /* year */
   document.querySelectorAll("[data-year]").forEach(function(el){el.textContent=new Date().getFullYear();});
