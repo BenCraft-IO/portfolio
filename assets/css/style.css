@@ -153,7 +153,9 @@ a.social-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0}
 footer nav a{margin:0 8px;white-space:nowrap}
-@media(max-width:640px){footer nav a:last-child{flex-basis:100%;text-align:center}}
+footer nav a:nth-child(-n+4){order:1}
+footer nav::before{content:"";flex-basis:100%;order:2}
+footer nav a:nth-child(n+5){order:3}
 /* info off mode */
 body.info-off .info-extra{display:none!important}
 /* mobile nav */
