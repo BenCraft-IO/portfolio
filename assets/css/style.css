@@ -44,11 +44,24 @@ a:hover{opacity:.75}
 .avatar{width:140px;height:140px;border-radius:50%;margin:0 auto 16px;border:2px solid var(--line);object-fit:cover;background:var(--card);box-shadow:0 0 0 4px var(--bg),0 0 24px 2px var(--glow);animation:avatar-glow 3s ease-in-out infinite}
 @keyframes avatar-glow{0%,100%{box-shadow:0 0 0 4px var(--bg),0 0 18px 2px var(--glow)}50%{box-shadow:0 0 0 6px var(--bg),0 0 34px 6px var(--glow)}}
 @media (prefers-reduced-motion:reduce){.avatar{animation:none}}
-/* profile row + music spectrum (beside the avatar on desktop, below it on small screens) */
-.profile-row{display:flex;align-items:center;justify-content:center;gap:24px}
-.profile-row .avatar{margin:0}
-.spectrum{width:180px;height:140px;flex:0 0 auto}
-@media(max-width:560px){.profile-row{flex-direction:column;gap:12px}.spectrum{width:220px;height:90px}}
+/* avatar wrap: glowing profile photo with a circular spectrum ring around it,
+   and the music control floating beside the avatar */
+.avatar-wrap{position:relative;width:220px;height:220px;margin:0 auto 16px}
+.avatar-wrap .avatar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+.spectrum-ring{position:absolute;inset:0;width:220px;height:220px;pointer-events:none}
+.avatar-music{position:absolute;right:2px;bottom:10px;display:flex;align-items:center;gap:2px;z-index:2}
+.music-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.music-btn:hover{box-shadow:0 0 0 2px var(--bg),0 0 16px 2px var(--neon)}
+.music-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music-btn[aria-pressed="true"]{color:var(--neon);border-color:var(--neon)}
+.music-chevron{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.music-chevron svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.music-chevron[aria-expanded="true"]{color:var(--neon);border-color:var(--neon)}
+.music-menu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);min-width:150px;z-index:3}
+.music-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--fg);padding:8px 10px;cursor:pointer;font:inherit;font-size:.9rem;border-radius:6px}
+.music-menu button:hover,.music-menu button:focus-visible{background:var(--bg)}
+.music-menu button[aria-current="true"]{color:var(--neon)}
+.avatar-wrap .music-hint{position:absolute;left:50%;top:calc(100% + 10px);bottom:auto;right:auto;transform:translateX(-50%);white-space:nowrap}
 /* background music: floating mute button, hint, first-visit prompt */
 .music-fab{position:fixed;right:16px;bottom:16px;z-index:90;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
 .music-fab:hover{box-shadow:0 0 0 2px var(--bg),0 0 20px 2px var(--neon)}
@@ -138,7 +151,7 @@ a.social-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .article .meta{color:var(--muted);font-size:.9rem}
 /* footer */
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
-footer nav a{margin:0 8px}
+footer nav a{margin:0 8px;white-space:nowrap}
 /* info off mode */
 body.info-off .info-extra{display:none!important}
 /* mobile nav */
@@ -150,7 +163,7 @@ body.info-off .info-extra{display:none!important}
 }
 /* print (CV / portfolio) */
 @media print{
-  .site-header,.btn-row,.info-toggle,.nav-tools,footer .no-print,.music-fab,.music-hint,.music-prompt,.spectrum{display:none!important}
+  .site-header,.btn-row,.info-toggle,.nav-tools,footer .no-print,.music-fab,.music-hint,.music-prompt,.spectrum-ring,.avatar-music{display:none!important}
   body{background:#fff;color:#000}
   .card,.glass{box-shadow:none;border:1px solid #999}
 }

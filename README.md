@@ -70,8 +70,8 @@ The contact form posts to **FormSubmit** (`https://formsubmit.co/benjiralahi.dev
 ## Background music
 
 - The theme music is `assets/audio/theme.mp3` (about 3 minutes, loops). It was copied from Ben's other portfolio and converted to a genuine MP3 (the file was an M4A container mislabelled `.mp3`).
-- Music **never autoplays** — browsers block autoplay with sound. On a first visit the homepage asks "Background music?" with **Play music** / **No thanks**. A floating speaker button (bottom-right, every page) mutes/unmutes at any time. The choice is remembered in `localStorage`.
-- A small cyan spectrum visualizer sits beside the profile photo on the homepage, driven by a Web Audio analyser. **When the music is muted, the spectrum auto-hides.** It is also hidden when music is off or never started, and under `prefers-reduced-motion`.
+- Music **never autoplays** — browsers block autoplay with sound. On a first visit the homepage asks "Background music?" with **Play music** / **No thanks**. A small floating speaker button sits right beside the profile photo on the homepage (and bottom-right on other pages) and mutes/unmutes at any time. A tiny chevron next to the homepage speaker opens a dropdown menu: **Play music**, **Mute**, **Music off**. The choice is remembered in `localStorage`.
+- A cyan spectrum visualizer **rings the profile photo** on the homepage — frequency bars radiate outward from the glowing avatar, driven by a Web Audio analyser. **When the music is muted, the spectrum auto-hides.** It is also hidden when music is off or never started, and under `prefers-reduced-motion`.
 - Limitation: music restarts when navigating between pages (static multi-page site, no persistent player). The speaker button state is remembered, so a muted choice stays muted.
 
 ## Placeholders still to fill in
