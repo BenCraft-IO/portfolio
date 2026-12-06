@@ -130,6 +130,54 @@
     });
     applyFilter("all");
   }
+  /* writing articles — rendered from window.BEN.articles (data.js).
+     To add an article: copy writing/article-template.html to
+     writing/<slug>.html, fill it in, then add one line to the articles
+     array. Filters mirror the photo gallery. Separate from the gallery
+     code above (own data attributes), so the two never interfere. */
+  var articleList=document.querySelector("[data-articles]");
+  if(articleList&&window.BEN&&Array.isArray(window.BEN.articles)){
+    var articleCountEl=document.querySelector("[data-article-count]");
+    var catLabel={botany:"Botany",tech:"Tech",learning:"Learning"};
+    window.BEN.articles.forEach(function(a){
+      var card=document.createElement("article");
+      card.className="card";
+      card.setAttribute("data-category",a.category);
+      var badge=document.createElement("span");
+      badge.className="badge "+a.category;
+      badge.textContent=a.sample?"Sample":(catLabel[a.category]||a.category);
+      card.appendChild(badge);
+      var h=document.createElement("h3");
+      h.textContent=a.title;
+      card.appendChild(h);
+      var p=document.createElement("p");
+      p.textContent=a.excerpt;
+      card.appendChild(p);
+      var meta=document.createElement("p");
+      meta.className="muted small";
+      meta.textContent=(a.sample?"Sample entry · not yet published as a finished article":(catLabel[a.category]||a.category)+" · "+(a.date||"Date to be added"));
+      card.appendChild(meta);
+      var link=document.createElement("a");
+      link.href=a.file;
+      link.textContent=a.sample?"Read the article template →":"Read the article →";
+      card.appendChild(link);
+      articleList.appendChild(card);
+    });
+    var articleFilterBtns=document.querySelectorAll("[data-article-filter]");
+    function applyArticleFilter(cat){
+      var shown=0;
+      articleList.querySelectorAll("article").forEach(function(card){
+        var match=(cat==="all"||card.getAttribute("data-category")===cat);
+        card.hidden=!match; if(match)shown++;
+      });
+      articleFilterBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-article-filter")===cat?"true":"false");});
+      if(articleCountEl){articleCountEl.textContent=shown+(shown===1?" article":" articles")+(cat==="all"?"":" in this category");}
+    }
+    articleFilterBtns.forEach(function(b){
+      b.addEventListener("click",function(){applyArticleFilter(b.getAttribute("data-article-filter"));});
+    });
+    applyArticleFilter("all");
+  }
   /* lightbox (photography) */
   var lb=document.querySelector("[data-lightbox]");
   if(lb){

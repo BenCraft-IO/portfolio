@@ -154,3 +154,7 @@ body.info-off .info-extra{display:none!important}
   body{background:#fff;color:#000}
   .card,.glass{box-shadow:none;border:1px solid #999}
 }
+
+/* article category badges (same monochrome style as .badge.learning) */
+.badge.botany{background:var(--bg)}
+.badge.tech{background:var(--bg)}

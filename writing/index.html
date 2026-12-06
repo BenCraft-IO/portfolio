@@ -40,10 +40,19 @@
 <h2 id="w-h">Writing</h2>
 <p class="section-intro">Articles, personal writing, technical documentation, research notes and educational content. Written to learn, and to teach.</p>
 <h3>Articles</h3>
-<div class="grid">
-<article class="card"><span class="badge learning">Sample</span><h3>Why I started learning Python</h3><p>A sample article about learning to code as a botany student — structure and tone example. The full text is a placeholder to be replaced with my own writing.</p><p class="muted small">Sample entry · not yet published as a finished article</p><a href="article-template.html">Read the article template →</a></article>
-<article class="card"><span class="badge learning">Sample</span><h3>Notes from the field: observing Bangladesh's nature</h3><p>A sample research-style note on documenting biodiversity carefully — sources, dates and locations matter more than claims.</p><p class="muted small">Sample entry · not yet published as a finished article</p><a href="article-template.html">Read the article template →</a></article>
+<p class="muted">Filter by category, or browse everything. The two entries below are samples until my own finished articles are published.</p>
+<div class="gallery-filters" role="group" aria-label="Filter articles by category">
+<button type="button" data-article-filter="all" aria-pressed="true">All</button>
+<button type="button" data-article-filter="botany" aria-pressed="false">Botany</button>
+<button type="button" data-article-filter="tech" aria-pressed="false">Tech</button>
+<button type="button" data-article-filter="learning" aria-pressed="false">Learning</button>
 </div>
+<p class="muted" data-article-count aria-live="polite"></p>
+<div class="grid" data-articles></div>
+<noscript><div class="grid">
+<article class="card"><span class="badge learning">Sample</span><h3>Why I started learning Python</h3><p>A sample article about learning to code as a botany student — structure and tone example. The full text is a placeholder to be replaced with my own writing.</p><p class="muted small">Sample entry · not yet published as a finished article</p><a href="article-template.html">Read the article template →</a></article>
+<article class="card"><span class="badge botany">Sample</span><h3>Notes from the field: observing Bangladesh's nature</h3><p>A sample research-style note on documenting biodiversity carefully — sources, dates and locations matter more than claims.</p><p class="muted small">Sample entry · not yet published as a finished article</p><a href="article-template.html">Read the article template →</a></article>
+</div></noscript>
 <h3>Article template</h3>
 <p>Every future article will use the same clean reading layout: title, date, short introduction, sections, and sources. <a href="article-template.html">Open the article template →</a></p>
 </div></section>

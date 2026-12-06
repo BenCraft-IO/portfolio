@@ -48,6 +48,19 @@ The photography gallery is driven by the `photos` array in `assets/js/data.js` �
    `{file:"../assets/img/gallery/river/my-photo.jpg", category:"river", caption:"My caption", tag:"River", alt:"Description of the photo"}`
 3. Commit and push; GitHub Pages republishes automatically.
 
+## How to add an article
+
+The writing page is driven by the `articles` array in `assets/js/data.js` — one line per article, no other code change needed. Categories: Botany, Tech, Learning. Each article is its own page in `writing/`, made by copying `writing/article-template.html`.
+
+**Easiest way:** send the article text to Ruhi in chat and say which category it belongs to — Ruhi adds it and publishes it for you.
+
+**Do it yourself:**
+1. Copy `writing/article-template.html` to `writing/<slug>.html` (e.g. `writing/why-i-started-learning-python.html`) and fill in the title, date, introduction, sections and sources. The template file itself stays as the template — do not edit it in place.
+2. Add one line to the `articles` array in `assets/js/data.js`:
+   `{slug:"why-i-started-learning-python", title:"Why I started learning Python", category:"learning", date:null, excerpt:"One or two sentences about the article.", file:"why-i-started-learning-python.html", sample:false}`
+   (`date` stays `null` until the article is actually published — then replace it with the real publication date, e.g. `"2026-12-20"`. Never invent a date. `sample:false` for a real article; the two sample entries in the array link to the template until real articles replace them.)
+3. Commit and push; GitHub Pages republishes automatically.
+
 ## Contact form — activation required (read first)
 
 The contact form posts to **FormSubmit** (`https://formsubmit.co/benjiralahi.dev@gmail.com`), a free form-to-email service — a static site cannot send email by itself, and there is no custom backend. Hidden fields set the subject to "New message (From Your Portfolio)", the table template, a honeypot field, and a return to `index.html?sent=1` (which shows a thank-you message). Spam protection (captcha) is on.

@@ -50,5 +50,16 @@ window.BEN = {
     {file:"../assets/img/gallery-tree.svg", category:"tree-symmetry", caption:"Old tree", tag:"Tree Symmetry · placeholder", alt:"Placeholder photograph: old tree"},
     {file:"../assets/img/gallery-street.svg", category:"streets-of-geometry", caption:"Street geometry", tag:"Streets of Geometry · placeholder", alt:"Placeholder photograph: street geometry"},
     {file:"../assets/img/gallery-leaf.svg", category:"leaf-study", caption:"Leaf study", tag:"Leaf Study · placeholder", alt:"Placeholder photograph: leaf study"}
+  ],
+  /* Articles for the writing page. One line per article — no other code
+     change is needed to add one. slug: short URL-friendly name; file is the
+     article page in writing/ (copy writing/article-template.html to
+     writing/<slug>.html and fill it in). category: botany | tech | learning.
+     date: leave null until the article is actually published — do not invent
+     dates. sample: true marks the two placeholder entries below; they link
+     to the template until real articles replace them. */
+  articles: [
+    {slug:"why-i-started-learning-python", title:"Why I started learning Python", category:"learning", date:null, excerpt:"A sample article about learning to code as a botany student — structure and tone example. The full text is a placeholder to be replaced with my own writing.", file:"article-template.html", sample:true},
+    {slug:"notes-from-the-field", title:"Notes from the field: observing Bangladesh's nature", category:"botany", date:null, excerpt:"A sample research-style note on documenting biodiversity carefully — sources, dates and locations matter more than claims.", file:"article-template.html", sample:true}
   ]
 };
