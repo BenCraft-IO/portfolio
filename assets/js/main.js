@@ -88,7 +88,7 @@
   var qrShare=document.querySelector("[data-qr-share]");
   if(qrShare){
     qrShare.addEventListener("click",function(){
-      var url=(window.BEN&&window.BEN.siteUrl)||"https://prog-ben.github.io/portfolio/";
+      var url=(window.BEN&&window.BEN.siteUrl)||"https://bencraft-io.github.io/portfolio/";
       if(navigator.share){navigator.share({title:"Ben — digital profile",url:url}).catch(function(){});}
       else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){qrShare.textContent="Link copied";},function(){});}
     });

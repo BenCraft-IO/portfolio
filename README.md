@@ -1,8 +1,8 @@
-# Portfolio — Ben (Prog-Ben)
+# Portfolio — Ben (BenCraft-IO)
 
-Professional portfolio and personal digital identity website for Ben (Prog-Ben): BSc Botany student in Bangladesh, learning Python, web development, AI, automation and cybersecurity.
+Professional portfolio and personal digital identity website for Ben (BenCraft-IO): BSc Botany student in Bangladesh, learning Python, web development, AI, automation and cybersecurity.
 
-**Live site (GitHub Pages):** https://prog-ben.github.io/portfolio/
+**Live site (GitHub Pages):** https://bencraft-io.github.io/portfolio/
 
 ## What is in this repository
 
@@ -43,7 +43,7 @@ The photography gallery is driven by the `photos` array in `assets/js/data.js` �
 **Easiest way:** send the photo to Ruhi in chat and say which category it belongs to — Ruhi adds it and publishes it for you.
 
 **Do it yourself:**
-1. Upload the photo file to the right category folder in the `Prog-Ben/portfolio` repo on GitHub (e.g. `assets/img/gallery/river/`).
+1. Upload the photo file to the right category folder in the `BenCraft-IO/portfolio` repo on GitHub (e.g. `assets/img/gallery/river/`).
 2. Add one line to the `photos` array in `assets/js/data.js`:
    `{file:"../assets/img/gallery/river/my-photo.jpg", category:"river", caption:"My caption", tag:"River", alt:"Description of the photo"}`
 3. Commit and push; GitHub Pages republishes automatically.

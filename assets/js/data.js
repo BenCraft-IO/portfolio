@@ -3,9 +3,9 @@
    WhatsApp has no public profile URL, so its url is null (shown unlinked). */
 window.BEN = {
   name: "Ben",
-  username: "Prog-Ben",
-  github: "https://github.com/Prog-Ben",
-  siteUrl: "https://prog-ben.github.io/portfolio/",
+  username: "BenCraft-IO",
+  github: "https://github.com/BenCraft-IO",
+  siteUrl: "https://bencraft-io.github.io/portfolio/",
   location: "Bangladesh",
   email: "benjiralahi.dev@gmail.com",
   emailIsPlaceholder: false,
@@ -13,7 +13,7 @@ window.BEN = {
   introShort: "I am Ben, a BSc Botany student in Bangladesh who is learning to build things with code — Python, the web, AI and automation — while documenting the natural world around me.",
   introFull: "I am Ben, a BSc Botany student in Bangladesh. I am interested in technology, programming, AI, automation, cybersecurity and digital innovation, and I am learning Python, web development, AI and machine learning, Linux, Git and GitHub, and Docker. Alongside that I care about photography, writing, research, education and environmental science. I am building the NanoGain digital ecosystem, and I am documenting Bangladesh's biodiversity through a structured ecosystem archive. In 2026 I completed the Bangladesh Technical Education Board National Skill Standard Basic Certificate Course (January–June 2026) with an A+ result. This site is my digital identity: who I am, what I am learning, what I create, and how to reach me.",
   socials: [
-    {name:"GitHub", handle:"Prog-Ben", url:"https://github.com/Prog-Ben", desc:"Code, projects and learning repos.", icon:"github"},
+    {name:"GitHub", handle:"BenCraft-IO", url:"https://github.com/BenCraft-IO", desc:"Code, projects and learning repos.", icon:"github"},
     {name:"Instagram", handle:"mahedirmahin", url:"https://www.instagram.com/mahedirmahin", desc:"Photography and everyday moments.", icon:"instagram"},
     {name:"Facebook", handle:"programmerben", url:"https://www.facebook.com/programmerben", desc:"Updates and community.", icon:"facebook"},
     {name:"X (Twitter)", handle:"benjiralahi", url:"https://x.com/benjiralahi", desc:"Short notes and links.", icon:"x"},
@@ -30,11 +30,11 @@ window.BEN = {
     {title:"National Skill Standard Basic Certificate Course", org:"Bangladesh Technical Education Board (BTEB)", period:"January – June 2026", note:"Result: A+"}
   ],
   projects: [
-    {name:"portfolio", url:"https://github.com/Prog-Ben/portfolio", desc:"This personal digital identity and portfolio website.", status:"Foundation"},
-    {name:"cybersecurity-lab", url:"https://github.com/Prog-Ben/cybersecurity-lab", desc:"Ethical hacking and cybersecurity learning, safe lab exercises and notes.", status:"Foundation"},
-    {name:"python-lab", url:"https://github.com/Prog-Ben/python-lab", desc:"Python fundamentals, exercises, automation scripts and small apps.", status:"Foundation"},
-    {name:"ai-automation", url:"https://github.com/Prog-Ben/ai-automation", desc:"AI agents, automation, API integrations and experiments (sanitized examples only).", status:"Foundation"},
-    {name:"bangladesh-ecosystem", url:"https://github.com/Prog-Ben/bangladesh-ecosystem", desc:"Structured archive of Bangladesh biodiversity — birds, snakes, frogs, insects, trees.", status:"Foundation"},
+    {name:"portfolio", url:"https://github.com/BenCraft-IO/portfolio", desc:"This personal digital identity and portfolio website.", status:"Foundation"},
+    {name:"cybersecurity-lab", url:"https://github.com/BenCraft-IO/cybersecurity-lab", desc:"Ethical hacking and cybersecurity learning, safe lab exercises and notes.", status:"Foundation"},
+    {name:"python-lab", url:"https://github.com/BenCraft-IO/python-lab", desc:"Python fundamentals, exercises, automation scripts and small apps.", status:"Foundation"},
+    {name:"ai-automation", url:"https://github.com/BenCraft-IO/ai-automation", desc:"AI agents, automation, API integrations and experiments (sanitized examples only).", status:"Foundation"},
+    {name:"bangladesh-ecosystem", url:"https://github.com/BenCraft-IO/bangladesh-ecosystem", desc:"Structured archive of Bangladesh biodiversity — birds, snakes, frogs, insects, trees.", status:"Foundation"},
     {name:"nanogain", url:null, desc:"The NanoGain digital ecosystem — private, internal development.", status:"Private / in progress"}
   ],
   /* Photos for the photography gallery. One line per photo — no other code
